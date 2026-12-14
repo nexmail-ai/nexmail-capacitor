@@ -1,0 +1,33 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies { classpath "com.android.tools.build:gradle:9.4.1" }
+}
+
+apply plugin: "com.android.library"
+
+def setting = { name, fallback -> rootProject.ext.has(name) ? rootProject.ext.get(name) : fallback }
+
+android {
+    namespace = "ai.nexmail.capacitor"
+    compileSdk = setting("compileSdkVersion", 37)
+    defaultConfig { minSdk = setting("minSdkVersion", 26) }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(":capacitor-android")
+    // Capacitor's activity is one of these, and every Capacitor app has it.
+    compileOnly "androidx.appcompat:appcompat:${setting("androidxAppCompatVersion", "1.8.0")}"
+    implementation "ai.nexmail:push:0.1.0"
+}

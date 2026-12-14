@@ -1,0 +1,66 @@
+{
+  "name": "@nexmail/capacitor-push",
+  "version": "0.1.0",
+  "description": "App push through nexmail, for Capacitor",
+  "license": "MIT",
+  "author": "NexMail, Inc.",
+  "homepage": "https://nexmail.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexmail-ai/nexmail-capacitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nexmail-ai/nexmail-capacitor/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "ionic",
+    "plugin",
+    "push",
+    "notifications",
+    "nexmail"
+  ],
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "ios/Sources",
+    "android/build.gradle",
+    "android/src/main",
+    "Package.swift",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "verify": "npm run verify:ios && npm run verify:android && npm run verify:web",
+    "verify:ios": "xcodebuild -scheme NexmailCapacitorPush -destination generic/platform=iOS",
+    "verify:android": "cd android && ./gradlew build",
+    "verify:web": "npm run build && npm test",
+    "test": "node --test test/*.test.ts",
+    "docgen": "docgen --api NexmailPush --output-readme README.md",
+    "build": "rm -rf dist && npm run docgen && tsc && rollup -c rollup.config.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/docgen": "^0.3.1",
+    "@types/node": "^24.0.0",
+    "rollup": "^4.53.2",
+    "typescript": "^5.9.3"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "esnext",
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "types": [],
+    "rootDir": "src",
+    "outDir": "dist/esm",
+    "declaration": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "moduleResolution": "bundler"
+  },
+  "files": [
+    "src/index.ts"
+  ]
+}
