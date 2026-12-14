@@ -3,8 +3,7 @@
 App push through nexmail. Capacitor 8 and later, on every iOS and Android version
 that your Capacitor version supports. In a browser every method does nothing, so the same code runs on the web.
 
-Not released yet: the package is not published, and push is not open to every
-nexmail account.
+Early release: push is not open to every nexmail account yet.
 
 ## Set up
 
